@@ -1,0 +1,25 @@
+name: libxml2
+default_version: "2.15.3"
+license: MIT
+
+source:
+  url: "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.3.tar.xz"
+  sha256: "78262a6e7ac170d6528ebfe2efccdf220191a5af6a6cd61ea4a9a9a5042c7a07"
+
+relative_path: "libxml2-2.15.3"
+
+dependencies:
+  - zlib
+  - libiconv
+
+env:
+  PKG_CONFIG_PATH: "${install_dir}/embedded/lib/pkgconfig"
+  LDFLAGS: "-L${install_dir}/embedded/lib"
+  CPPFLAGS: "-I${install_dir}/embedded/include"
+
+build:
+  - command: "./configure --prefix=${install_dir}/embedded --with-zlib=${install_dir}/embedded --with-iconv=${install_dir}/embedded --with-sax1 --without-python --without-icu"
+  - make:
+      - "-j4"
+  - make:
+      - install

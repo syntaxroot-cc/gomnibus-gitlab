@@ -1,0 +1,28 @@
+name: ruby
+default_version: "3.3.11"
+license: Ruby
+
+source:
+  url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.11.tar.gz"
+  sha256: "59f0fafb1a59a05dc3765117af3fa68e153eb48254708549f321c1e9e078d7a0"
+
+relative_path: "ruby-3.3.11"
+
+dependencies:
+  - zlib
+  - openssl
+  - libffi
+  - libyaml
+  - jemalloc
+
+env:
+  PKG_CONFIG_PATH: "${install_dir}/embedded/lib/pkgconfig"
+  LDFLAGS: "-L${install_dir}/embedded/lib"
+  CPPFLAGS: "-I${install_dir}/embedded/include"
+
+build:
+  - command: "./configure --prefix=${install_dir}/embedded --enable-shared --disable-install-doc --with-jemalloc=${install_dir}/embedded --with-opt-dir=${install_dir}/embedded"
+  - make:
+      - "-j4"
+  - make:
+      - install

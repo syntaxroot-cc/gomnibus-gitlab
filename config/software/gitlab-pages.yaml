@@ -1,0 +1,20 @@
+name: gitlab-pages
+default_version: "17.11.0"
+license: MIT
+license_file: LICENSE
+
+source:
+  git: "https://gitlab.com/gitlab-org/gitlab-pages.git"
+  tag: "v17.11.0"
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+  CGO_ENABLED: "0"
+
+build:
+  - make: []
+  - mkdir: "${install_dir}/embedded/bin"
+  - move:
+      src: "${src_dir}/gitlab-pages"
+      dst: "${install_dir}/embedded/bin/gitlab-pages"

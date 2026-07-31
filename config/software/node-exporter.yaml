@@ -1,0 +1,21 @@
+name: node-exporter
+default_version: "1.9.1"
+license: Apache-2.0
+license_file: LICENSE
+
+source:
+  git: "https://github.com/prometheus/node_exporter.git"
+  tag: "v1.9.1"
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+  CGO_ENABLED: "0"
+  GOTOOLCHAIN: "local"
+
+build:
+  - go:
+      - build
+      - "-o"
+      - "${install_dir}/embedded/bin/node_exporter"
+      - "."

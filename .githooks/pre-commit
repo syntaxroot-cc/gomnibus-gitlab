@@ -1,0 +1,11 @@
+#!/bin/sh
+# Run gofmt on staged Go files before commit.
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.go$')
+[ -z "$files" ] && exit 0
+bad=$(echo "$files" | xargs gofmt -l)
+if [ -n "$bad" ]; then
+  echo "gofmt found unformatted files:"
+  echo "$bad"
+  echo "Run: gofmt -w $bad"
+  exit 1
+fi

@@ -1,0 +1,32 @@
+name: git
+default_version: "2.47.0"
+license: GPL-2.0
+license_file: COPYING
+
+source:
+  git: "https://github.com/git/git.git"
+  tag: "v2.47.0"
+
+dependencies:
+  - zlib
+  - openssl
+  - curl
+  - libiconv
+  - pcre2
+
+env:
+  NO_PERL_MAKEMAKER: "1"
+
+build:
+  - make:
+      - "prefix=${install_dir}/embedded"
+      - "NO_EXPAT=1"
+      - "USE_LIBPCRE2=1"
+      - "LIBPCREDIR=${install_dir}/embedded"
+      - "CURLDIR=${install_dir}/embedded"
+      - "OPENSSLDIR=${install_dir}/embedded"
+      - "ICONV_OMITS_BOM=Yes"
+      - "-j4"
+  - make:
+      - "install"
+      - "prefix=${install_dir}/embedded"

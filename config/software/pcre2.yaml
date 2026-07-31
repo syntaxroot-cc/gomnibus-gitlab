@@ -1,0 +1,23 @@
+name: pcre2
+default_version: "10.47"
+license: BSD-2-Clause
+license_file: LICENCE
+
+source:
+  git: "https://github.com/PCRE2Project/pcre2.git"
+  tag: "pcre2-10.47"
+
+dependencies:
+  - libedit
+  - ncurses
+
+env:
+  CFLAGS: "-std=c99"
+
+build:
+  - command: "./autogen.sh"
+  - command: "./configure --prefix=${install_dir}/embedded --disable-cpp --enable-jit --enable-pcre2test-libedit --with-libedit=${install_dir}/embedded"
+  - make:
+      - "-j4"
+  - make:
+      - install

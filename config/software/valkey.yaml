@@ -1,0 +1,32 @@
+name: valkey
+default_version: "7.2.11"
+license: BSD-3-Clause
+license_file: COPYING
+
+source:
+  git: "https://github.com/valkey-io/valkey.git"
+  tag: "7.2.11"
+
+dependencies:
+  - openssl
+  - jemalloc
+
+env:
+  LDFLAGS: "-L${install_dir}/embedded/lib"
+  CPPFLAGS: "-I${install_dir}/embedded/include"
+
+build:
+  - make:
+      - "BUILD_TLS=yes"
+      - "USE_JEMALLOC=yes"
+      - "JEMALLOC_PREFIX=${install_dir}/embedded"
+      - "-j4"
+  - make:
+      - "install"
+      - "PREFIX=${install_dir}/embedded"
+      - "USE_REDIS_SYMLINKS=no"
+
+whitelist_files:
+  - "embedded/bin/valkey-server"
+  - "embedded/bin/valkey-cli"
+  - "embedded/bin/valkey-benchmark"

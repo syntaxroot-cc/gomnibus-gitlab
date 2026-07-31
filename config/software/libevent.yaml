@@ -1,0 +1,24 @@
+name: libevent
+default_version: "2.1.12"
+license: BSD-3-Clause
+license_file: LICENSE
+
+source:
+  git: "https://github.com/libevent/libevent.git"
+  tag: "release-2.1.12-stable"
+
+dependencies:
+  - openssl
+
+env:
+  PKG_CONFIG_PATH: "${install_dir}/embedded/lib/pkgconfig"
+  LDFLAGS: "-L${install_dir}/embedded/lib"
+  CPPFLAGS: "-I${install_dir}/embedded/include"
+
+build:
+  - command: "./autogen.sh"
+  - command: "./configure --prefix=${install_dir}/embedded"
+  - make:
+      - "-j4"
+  - make:
+      - install

@@ -1,0 +1,87 @@
+name: gitlab
+friendly_name: "GitLab Community Edition"
+maintainer: "GitLab, Inc. <support@gitlab.com>"
+homepage: "https://gitlab.com"
+description: "GitLab CE — a complete DevOps platform, delivered as a single package"
+install_dir: /opt/gitlab
+build_version: "17.11.0"
+build_iteration: 1
+
+dependencies:
+  # CA certificates and TLS roots
+  - cacerts
+
+  # Core compression and crypto (from gomnibus-software)
+  - zlib
+  - bzip2
+  - openssl
+
+  # Character encoding and text processing
+  - libiconv
+  - ncurses
+  - libedit
+  - pcre2
+
+  # Data interchange libraries
+  - libffi
+  - libyaml
+  - libxml2
+  - libxslt
+
+  # Unicode support
+  - libicu
+
+  # Async I/O
+  - libevent
+
+  # Memory allocator
+  - jemalloc
+
+  # UUID generation
+  - libossp-uuid
+
+  # HTTP client (from gomnibus-software)
+  - curl
+
+  # Node.js — required for asset compilation in gitlab-rails
+  - nodejs
+
+  # Ruby runtime
+  - ruby
+
+  # Database
+  - postgresql
+
+  # In-memory data store
+  - valkey
+
+  # Git binary (the SCM tool, not the fetcher)
+  - git
+
+  # Web server / reverse proxy
+  - nginx
+
+  # GitLab services (dependency order: gitaly before rails)
+  - gitlab-shell
+  - gitaly
+  - gitlab-pages
+  - gitlab-kas
+  - gitlab-rails
+
+  # Process supervision
+  - runit
+
+  # Log management
+  - logrotate
+
+  # Monitoring
+  - prometheus
+  - node-exporter
+  - alertmanager
+  - redis-exporter
+  - postgres-exporter
+
+packages:
+  - type: deb
+  - type: rpm
+  - type: tar

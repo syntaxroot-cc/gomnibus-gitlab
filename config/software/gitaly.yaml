@@ -1,0 +1,23 @@
+name: gitaly
+default_version: "17.11.0"
+license: MIT
+license_file: LICENSE
+
+source:
+  git: "https://gitlab.com/gitlab-org/gitaly.git"
+  tag: "v17.11.0"
+
+dependencies:
+  - ruby
+  - git
+  - libicu
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+
+build:
+  - mkdir: "${install_dir}/embedded/service/gitaly"
+  - make:
+      - "install"
+      - "PREFIX=${install_dir}/embedded"

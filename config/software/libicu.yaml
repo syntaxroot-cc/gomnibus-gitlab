@@ -1,0 +1,16 @@
+name: libicu
+default_version: "63.1"
+license: Unicode-DFS-2016
+license_file: LICENSE
+
+source:
+  git: "https://github.com/unicode-org/icu.git"
+  tag: "release-63-1"
+
+build:
+  - command: "icu4c/source/runConfigureICU Linux/gcc --prefix=${install_dir}/embedded --with-data-packaging=archive --without-samples"
+    work_dir: "${src_dir}"
+  - make:
+      - "-j4"
+  - make:
+      - install

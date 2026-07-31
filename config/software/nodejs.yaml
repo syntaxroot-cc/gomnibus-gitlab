@@ -1,0 +1,17 @@
+name: nodejs
+default_version: "22.11.0"
+license: MIT
+license_file: LICENSE
+
+source:
+  url: "https://nodejs.org/dist/v22.11.0/node-v22.11.0.tar.gz"
+  sha256: "83c3fa90523e7beba36e4e2a4ddf22a9839f2451a2e5bba05bb048f62f27bde9"
+
+relative_path: "node-v22.11.0"
+
+build:
+  - command: "./configure --prefix=${install_dir}/embedded --shared-openssl --shared-openssl-includes=${install_dir}/embedded/include --shared-openssl-libpath=${install_dir}/embedded/lib"
+  - make:
+      - "-j4"
+  - make:
+      - install

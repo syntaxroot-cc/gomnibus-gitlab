@@ -1,0 +1,21 @@
+name: redis-exporter
+default_version: "1.86.0"
+license: MIT
+license_file: LICENSE
+
+source:
+  git: "https://github.com/oliver006/redis_exporter.git"
+  tag: "v1.86.0"
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+  CGO_ENABLED: "0"
+  GOTOOLCHAIN: "local"
+
+build:
+  - go:
+      - build
+      - "-o"
+      - "${install_dir}/embedded/bin/redis_exporter"
+      - "."

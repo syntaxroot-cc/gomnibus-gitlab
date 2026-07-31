@@ -1,0 +1,24 @@
+name: libxslt
+default_version: "1.1.43"
+license: MIT
+
+source:
+  url: "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.43.tar.xz"
+  sha256: "5a3d6b383ca5afc235b171118e90f5ff6aa27e9fea3303065231a6d403f0183a"
+
+relative_path: "libxslt-1.1.43"
+
+dependencies:
+  - libxml2
+
+env:
+  PKG_CONFIG_PATH: "${install_dir}/embedded/lib/pkgconfig"
+  LDFLAGS: "-L${install_dir}/embedded/lib"
+  CPPFLAGS: "-I${install_dir}/embedded/include"
+
+build:
+  - command: "./configure --prefix=${install_dir}/embedded --with-libxml-prefix=${install_dir}/embedded --without-python --without-crypto"
+  - make:
+      - "-j4"
+  - make:
+      - install

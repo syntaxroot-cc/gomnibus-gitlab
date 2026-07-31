@@ -1,0 +1,21 @@
+name: postgres-exporter
+default_version: "0.19.1"
+license: Apache-2.0
+license_file: LICENSE
+
+source:
+  git: "https://github.com/prometheus-community/postgres_exporter.git"
+  tag: "v0.19.1"
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+  CGO_ENABLED: "0"
+  GOTOOLCHAIN: "local"
+
+build:
+  - go:
+      - build
+      - "-o"
+      - "${install_dir}/embedded/bin/postgres_exporter"
+      - "./cmd/postgres_exporter"

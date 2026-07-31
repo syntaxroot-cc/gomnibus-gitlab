@@ -1,0 +1,22 @@
+name: gitlab-shell
+default_version: "14.43.0"
+license: MIT
+license_file: LICENSE
+
+source:
+  git: "https://gitlab.com/gitlab-org/gitlab-shell.git"
+  tag: "v14.43.0"
+
+dependencies:
+  - ruby
+  - git
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+
+build:
+  - mkdir: "${install_dir}/embedded/service/gitlab-shell"
+  - make:
+      - "install"
+      - "PREFIX=${install_dir}/embedded/service/gitlab-shell"

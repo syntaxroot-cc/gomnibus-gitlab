@@ -1,0 +1,25 @@
+name: prometheus
+default_version: "3.11.2"
+license: Apache-2.0
+license_file: LICENSE
+
+source:
+  git: "https://github.com/prometheus/prometheus.git"
+  tag: "v3.11.2"
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+  GOTOOLCHAIN: "local"
+
+build:
+  - make:
+      - build
+      - "PROMU_BINDIR=${build_dir}/go/bin"
+  - mkdir: "${install_dir}/embedded/bin"
+  - move:
+      src: "${src_dir}/prometheus"
+      dst: "${install_dir}/embedded/bin/prometheus"
+  - move:
+      src: "${src_dir}/promtool"
+      dst: "${install_dir}/embedded/bin/promtool"

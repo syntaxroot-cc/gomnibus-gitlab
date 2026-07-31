@@ -1,0 +1,8 @@
+workers: 4
+use_git_caching: true
+log_level: info
+
+# Local definitions first; gomnibus-software provides shared base libraries.
+software_dirs:
+  - config/software
+  - lib/gomnibus-software/config/software

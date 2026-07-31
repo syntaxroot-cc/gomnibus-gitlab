@@ -1,0 +1,16 @@
+name: logrotate
+default_version: "3.22.0"
+license: GPL-2.0
+license_file: COPYING
+
+source:
+  git: "https://github.com/logrotate/logrotate.git"
+  tag: "3.22.0"
+
+build:
+  - command: "autoreconf -fiv"
+  - command: "./configure --prefix=${install_dir}/embedded --without-selinux"
+  - make:
+      - "-j4"
+  - make:
+      - install

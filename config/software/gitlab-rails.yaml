@@ -1,0 +1,54 @@
+name: gitlab-rails
+default_version: "17.11.0"
+license: MIT
+license_file: LICENSE
+
+source:
+  git: "https://gitlab.com/gitlab-org/gitlab.git"
+  tag: "v17.11.0"
+
+dependencies:
+  - ruby
+  - postgresql
+  - libxml2
+  - libxslt
+  - curl
+  - libicu
+  - gitaly
+  - gitlab-shell
+  - nodejs
+
+env:
+  PKG_CONFIG_PATH: "${install_dir}/embedded/lib/pkgconfig"
+  LDFLAGS: "-L${install_dir}/embedded/lib"
+  CPPFLAGS: "-I${install_dir}/embedded/include"
+  RUBYOPT: "--enable-frozen-string-literal"
+  PATH: "${install_dir}/embedded/bin:${build_dir}/go/bin:/usr/local/bin:/usr/bin:/bin"
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+
+build:
+  # Build gitlab-workhorse (Go binary embedded in the Rails repo)
+  - make:
+      - "-C"
+      - workhorse
+      - "install"
+      - "PREFIX=${install_dir}/embedded"
+
+  # Install Ruby gems
+  - command: "${install_dir}/embedded/bin/bundle install --without development test --jobs 4 --retry 3 --path vendor/bundle"
+
+  # Install Node.js dependencies
+  - command: "${install_dir}/embedded/bin/node ${install_dir}/embedded/bin/yarn install --production --pure-lockfile"
+
+  # Compile assets (CSS, JS, sprites)
+  - command: "${install_dir}/embedded/bin/bundle exec rake gitlab:assets:compile RAILS_ENV=production NODE_ENV=production"
+    env:
+      NODE_OPTIONS: "--max_old_space_size=4096"
+
+  # Pre-compile gettext catalogs
+  - command: "${install_dir}/embedded/bin/bundle exec rake gettext:compile RAILS_ENV=production"
+
+  # Copy the application to the install dir
+  - mkdir: "${install_dir}/embedded/service/gitlab-rails"
+  - command: "rsync -a --exclude=.git --exclude=node_modules --exclude=spec --exclude=tmp . ${install_dir}/embedded/service/gitlab-rails/"

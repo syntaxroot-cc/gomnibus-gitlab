@@ -1,0 +1,89 @@
+driver:
+  name: docker
+
+provisioner:
+  name: gomnibus
+  project: gitlab
+  gomnibus_binary: /usr/local/bin/gomnibus
+  # Full GitLab builds take several hours; Kitchen is used for definition
+  # validation and smoke testing the package install, not a full compile.
+  extra_args: "--skip-healthcheck"
+
+verifier:
+  name: shell
+
+platforms:
+  - name: ubuntu-22.04
+    driver:
+      image: ubuntu:22.04
+      privileged: true
+    provisioner:
+      install_packages:
+        - build-essential
+        - git
+        - curl
+        - libssl-dev
+        - zlib1g-dev
+        - libffi-dev
+        - libyaml-dev
+        - libncurses-dev
+        - libreadline-dev
+        - cmake
+        - pkg-config
+        - autoconf
+        - automake
+        - libtool
+    verifier:
+      command: dpkg -l | grep gitlab
+
+  - name: ubuntu-24.04
+    driver:
+      image: ubuntu:24.04
+      privileged: true
+    provisioner:
+      install_packages:
+        - build-essential
+        - git
+        - curl
+        - libssl-dev
+        - zlib1g-dev
+        - libffi-dev
+        - libyaml-dev
+        - libncurses-dev
+        - libreadline-dev
+        - cmake
+        - pkg-config
+        - autoconf
+        - automake
+        - libtool
+    verifier:
+      command: dpkg -l | grep gitlab
+
+  - name: rockylinux-9
+    driver:
+      image: rockylinux:9
+      privileged: true
+    provisioner:
+      install_packages:
+        - gcc
+        - gcc-c++
+        - make
+        - git
+        - curl
+        - openssl-devel
+        - zlib-devel
+        - libffi-devel
+        - libyaml-devel
+        - ncurses-devel
+        - readline-devel
+        - cmake
+        - pkgconfig
+        - autoconf
+        - automake
+        - libtool
+        - rpm-build
+    verifier:
+      command: rpm -q gitlab
+
+suites:
+  - name: default

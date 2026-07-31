@@ -1,0 +1,26 @@
+name: alertmanager
+default_version: "0.31.1"
+license: Apache-2.0
+license_file: LICENSE
+
+source:
+  git: "https://github.com/prometheus/alertmanager.git"
+  tag: "v0.31.1"
+
+env:
+  GOPATH: "${build_dir}/go"
+  GO111MODULE: "on"
+  CGO_ENABLED: "0"
+  GOTOOLCHAIN: "local"
+
+build:
+  - go:
+      - build
+      - "-o"
+      - "${install_dir}/embedded/bin/alertmanager"
+      - "./cmd/alertmanager"
+  - go:
+      - build
+      - "-o"
+      - "${install_dir}/embedded/bin/amtool"
+      - "./cmd/amtool"

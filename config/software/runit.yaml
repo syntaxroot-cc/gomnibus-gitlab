@@ -1,0 +1,45 @@
+name: runit
+default_version: "2.1.2"
+license: BSD-2-Clause
+license_file: package/COPYING
+
+source:
+  url: "http://smarden.org/runit/runit-2.1.2.tar.gz"
+  sha256: "6fd0160cb0cf1207de4e66754b6d39750cff14bb0aa66ab49490992c0c47ba18"
+
+relative_path: "admin/runit-2.1.2"
+
+build:
+  # Remove static linking flag; we want dynamic linking.
+  - command: "sed -i 's|-static||' src/Makefile"
+  - make:
+      - "-C"
+      - src
+  - mkdir: "${install_dir}/embedded/bin"
+  - copy:
+      src: "${src_dir}/src/chpst"
+      dst: "${install_dir}/embedded/bin/chpst"
+  - copy:
+      src: "${src_dir}/src/runit"
+      dst: "${install_dir}/embedded/bin/runit"
+  - copy:
+      src: "${src_dir}/src/runit-init"
+      dst: "${install_dir}/embedded/bin/runit-init"
+  - copy:
+      src: "${src_dir}/src/runsv"
+      dst: "${install_dir}/embedded/bin/runsv"
+  - copy:
+      src: "${src_dir}/src/runsvchdir"
+      dst: "${install_dir}/embedded/bin/runsvchdir"
+  - copy:
+      src: "${src_dir}/src/runsvdir"
+      dst: "${install_dir}/embedded/bin/runsvdir"
+  - copy:
+      src: "${src_dir}/src/sv"
+      dst: "${install_dir}/embedded/bin/sv"
+  - copy:
+      src: "${src_dir}/src/svlogd"
+      dst: "${install_dir}/embedded/bin/svlogd"
+  - copy:
+      src: "${src_dir}/src/utmpset"
+      dst: "${install_dir}/embedded/bin/utmpset"

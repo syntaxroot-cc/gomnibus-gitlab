@@ -1,0 +1,16 @@
+name: libiconv
+default_version: "1.15"
+license: LGPL-2.1
+
+source:
+  url: "https://ftpmirror.gnu.org/libiconv/libiconv-1.15.tar.gz"
+  sha256: "ccf536620a45458d26ba83887a983b96827001e92a13847b45e4925cc8913178"
+
+relative_path: "libiconv-1.15"
+
+build:
+  - command: "./configure --prefix=${install_dir}/embedded --enable-shared"
+  - make:
+      - "-j4"
+  - make:
+      - install
